@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: himekkao <himekkao@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 14:06:02 by himekkao          #+#    #+#             */
+/*   Updated: 2026/12/06 14:06:06 by himekkao         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "get_next_line.h"
 
@@ -38,20 +49,6 @@ size_t	ft_strlen(const char *s)
 		i++;
 	return (i);
 }
-
-
-// char *ft_strchr(char *s, int c)
-// {
-//     size_t  i;
-
-//     i = 0;
-//     while (s[i++])
-//     {
-//         if (s[i] == c)
-//             return (&s[i]);
-//     }
-//     return (NULL);
-// }
 
 char    *ft_strdup(char *s)
 {

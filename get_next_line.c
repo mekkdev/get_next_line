@@ -1,7 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: himekkao <himekkao@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 14:05:56 by himekkao          #+#    #+#             */
+/*   Updated: 2026/12/06 14:06:12 by himekkao         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "get_next_line.h"
-
-#include <stdio.h>
 
 char    *update_stash(char  *stash)
 {
@@ -13,8 +22,9 @@ char    *update_stash(char  *stash)
     i = 0;
     while (stash[i] && stash[i] != '\n')
         i++;
-    if (stash[i + 1])
-        len_new_stash = ft_strlen(&stash[i + 1]);
+    i++;
+    if (stash[i])
+        len_new_stash = ft_strlen(&stash[i]);
     else
         len_new_stash = 0;
     new_stash = malloc(len_new_stash + 1);
@@ -22,9 +32,9 @@ char    *update_stash(char  *stash)
         return (NULL);
     new_stash[len_new_stash] = '\0';
     j = 0;
-    while (stash[i + 1])
+    while (stash[i])
     {
-        new_stash[j] = stash[i + 1];
+        new_stash[j] = stash[i];
         i++;
         j++;
     }
@@ -34,16 +44,16 @@ char    *update_stash(char  *stash)
 
 char    *extract_line(char  *stash)
 {
-    int  i;
+    int     i;
     char    *line;
 
     i = 0;
     while (stash[i] && stash[i] != '\n')
         i++;
-    line = malloc(i + 1 + 1);
+    line = malloc(i + 1);
     if (!line)
         return (NULL);
-    line[i + 1] = '\0';
+    line[i] = '\0';
     while (i >= 0)
     {
         line[i] = stash[i];
@@ -73,13 +83,11 @@ char *get_next_line(int fd)
     static char     *stash = "";
     char            *line;
     int             i;
-    static int      counter = 0;
 
     while ((char_read = read(fd, buf, BUFFER_SIZE)) > 0)
     {
         buf[char_read] = '\0';
         stash = ft_strjoin(stash, buf);
-        // printf("stash after strjoin: %s \n", stash);
         if (!stash)
             return (NULL);
         if (check_newline(stash))
@@ -94,13 +102,13 @@ char *get_next_line(int fd)
         }
     }
     i = 0;
-    if (counter == 0 && stash[i])
+    while (stash[i])
     {
-        counter++;
-        return (stash);
+        line = extract_line(stash);
+        stash = update_stash(stash);
+        return (line);
     }
-    else
-        return (NULL);
+    return (NULL);
 }
 
 int main()
@@ -111,16 +119,20 @@ int main()
     fd = open("test.txt", O_RDONLY);
     line = get_next_line(fd);
     printf("line 1 : %s", line);
+    free(line);
+    
 
     line = get_next_line(fd);
     printf("line 2 : %s", line);
+    free(line);
 
     line = get_next_line(fd);
     printf("line 3 : %s", line);
+    free(line);
 
-    line = get_next_line(fd);
-    printf("line 4 : %s", line);
+    // line = get_next_line(fd);
+    // printf("line 4 : %s", line);
 
-    line = get_next_line(fd);
-    printf("line 4 : %s", line);
+    // line = get_next_line(fd);
+    // printf("line 5 : %s", line);
 }

@@ -52,22 +52,22 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-char    *ft_strdup(char *s)
+char	*ft_strdup(char *s)
 {
-    char    *str;
-    size_t  len;
-    size_t  i;
+	char		*str;
+	size_t		len;
+	size_t		i;
 
-    i = 0;
-    len = ft_strlen(s);
-    str = malloc(len + 1);
-    if (!str)
-        return (NULL);
-    str[len] = '\0';
-    while (s[i])
-    {
-        str[i] = s[i];
-        i++;
-    }
-    return (str);
+	i = 0;
+	len = ft_strlen(s);
+	str = malloc(len + 1);
+	if (!str)
+		return (NULL);
+	str[len] = '\0';
+	while (s[i])
+	{
+		str[i] = s[i];
+		i++;
+	}
+	return (str);
 }

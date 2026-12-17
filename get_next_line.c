@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_new_line.c                                     :+:      :+:    :+:   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: himekkao <himekkao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:05:56 by himekkao          #+#    #+#             */
-/*   Updated: 2026/12/09 23:21:20 by himekkao         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:34:02 by himekkao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static char	*read_file(int fd, char *stash)
 
 	buf = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buf)
-		return (NULL);
+		return (free(stash), (NULL));
 	char_read = 1;
 	while (!(check_newline (stash)) && char_read > 0)
 	{
@@ -115,10 +115,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	stash = read_file(fd, stash);
 	if (!stash)
-	{
-		stash = NULL;
 		return (NULL);
-	}
 	line = extract_line(stash);
 	if (!line)
 	{
